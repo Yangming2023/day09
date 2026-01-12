@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        body {
+            transition: background-color 0.3s, color 0.3s, font-family 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="greeting">Hello, Guest!</h1>
+    <p id="theme-display">Your preferred mode is: Default</p>
+
+    <div id="grid"></div>
+
+<script>
+    const urlParams = new URLSearchParams(window.location.search);
+
+    const userName = urlParams.get("user");
+    const darkMode = urlParams.get("dark");
+    const font = urlParams.get("font");
+    const bg = urlParams.get("bg");
+
+    if (userName) {
+        document.getElementById("greeting").innerText = "Hello, " + userName;
+    }
+
+    if (darkMode === "true") {
+        document.body.style.backgroundColor = "#222";
+        document.body.style.color = "white";
+        document.getElementById("theme-display").innerText = "Your preferred mode is dark";
+    }
+
+    if (bg) {
+        document.body.style.backgroundColor = bg;
+        document.getElementById("theme-display").innerText =
+            "Your preferred background is " + bg;
+    }
+
+    if (font) {
+        document.body.style.fontFamily = font;
+    }
+</script>
+</body>
+</html>
